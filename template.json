@@ -1,7 +1,7 @@
 {
   "id": "template-imobiliaria-0001",
   "name": "Imobiliária 0001",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Site de imobiliária com busca no topo, vitrines de imóveis, categorias, corretor e contato pelo WhatsApp.",
   "cover": "preview.png",
   "screenshot": "preview-full.jpg",
@@ -99,6 +99,29 @@
           "label": "Texto do botão",
           "type": "text",
           "help": "O botão abre o WhatsApp da loja (Loja › Dados da loja › Contatos do site)."
+        },
+        {
+          "key": "blogMenu",
+          "label": "Blog no menu",
+          "type": "select",
+          "help": "O link só aparece quando há post publicado em Gestor de mídias › Blog.",
+          "options": [
+            {
+              "value": "sim",
+              "label": "Mostrar"
+            },
+            {
+              "value": "nao",
+              "label": "Esconder"
+            }
+          ]
+        },
+        {
+          "key": "blogLabel",
+          "label": "Nome do blog no menu",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: Blog."
         }
       ]
     },
@@ -778,6 +801,50 @@
       ]
     },
     {
+      "type": "posts",
+      "label": "Últimas do blog",
+      "group": "Conteúdo",
+      "dynamic": true,
+      "description": "Os posts mais recentes de Gestor de mídias › Blog. Sem post publicado, a seção não aparece no site.",
+      "skeleton": [
+        "title text:1",
+        "cards:3"
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text"
+        },
+        {
+          "key": "subtitle",
+          "label": "Subtítulo",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "count",
+          "label": "Quantidade",
+          "type": "select",
+          "options": [
+            {
+              "value": "3",
+              "label": "3"
+            },
+            {
+              "value": "6",
+              "label": "6"
+            }
+          ]
+        },
+        {
+          "key": "button",
+          "label": "Texto do link para o blog",
+          "type": "text"
+        }
+      ]
+    },
+    {
       "type": "indicators",
       "label": "Indicadores do mercado",
       "group": "Conteúdo",
@@ -978,7 +1045,9 @@
       "logoImage": "",
       "logo": "{empresa}",
       "phone": "{telefone}",
-      "cta": "Falar no WhatsApp"
+      "cta": "Falar no WhatsApp",
+      "blogMenu": "sim",
+      "blogLabel": ""
     },
     "hero": {
       "image": "/_template/img/mar-1.svg",
@@ -1154,6 +1223,12 @@
         }
       ],
       "creci": "{creci}"
+    },
+    "posts": {
+      "title": "Últimas do blog",
+      "subtitle": "Notícias e dicas do mercado imobiliário.",
+      "count": "3",
+      "button": "Ver todos os posts"
     }
   },
   "defaults": {
