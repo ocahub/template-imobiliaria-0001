@@ -85,6 +85,15 @@ html, body { margin: 0; }
 .t-city > span { font-family: var(--t-display); font-weight: var(--t-dw); font-size: 22px; line-height: 1.1; }
 .t-city small { font-weight: 700; font-size: 12px; opacity: .9; margin-top: 6px; }
 
+/* Ultimas do blog */
+.t-posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.tpl .t-post { display: flex; flex-direction: column; gap: 8px; color: inherit; }
+.t-post__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; margin-bottom: 6px; }
+.t-post small { color: #5d6b76; font-weight: 600; font-size: 13px; }
+.t-post h3 { margin: 0; font-size: 18px; line-height: 1.3; color: var(--t-primary); }
+.tpl .t-post:hover h3 { color: var(--t-accent); }
+.t-post p { margin: 0; color: #5d6b76; font-size: 15px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
 /* Chamadas */
 .t-ctas { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 20px; }
 .tpl .t-cta { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 8px; min-height: 280px; padding: 28px; border-radius: 20px; background-size: cover; background-position: center; color: #fff; }

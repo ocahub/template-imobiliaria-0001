@@ -7,6 +7,9 @@ const company = useRhCompany()
 const logo = computed(() => p.value.logoImage || store.value?.logoUrl || '')
 const name = computed(() => company.text(p.value.logo) || store.value?.name || '')
 const open = ref(false)
+// Blog (00049): no menu quando o site tem post no ar e a opção do cabeçalho não está em Esconder.
+const blog = useRhBlogInfo()
+const showBlog = computed(() => blog.enabled && p.value.blogMenu !== 'nao')
 </script>
 
 <template>
@@ -20,6 +23,7 @@ const open = ref(false)
         <NuxtLink to="/imoveis?operacao=VENDA" @click="open = false">Comprar</NuxtLink>
         <NuxtLink to="/imoveis?operacao=LOCACAO" @click="open = false">Alugar</NuxtLink>
         <NuxtLink v-for="m in menu" :key="m.id" :to="m.slug" @click="open = false">{{ m.title }}</NuxtLink>
+        <NuxtLink v-if="showBlog" :to="blog.path" @click="open = false">{{ p.blogLabel || 'Blog' }}</NuxtLink>
       </nav>
       <div class="t-header__cta">
         <RhText class="t-phone" path="phone" :value="p.phone" ph="Telefone" />
