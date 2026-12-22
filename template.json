@@ -804,7 +804,6 @@
       "type": "posts",
       "label": "Últimas do blog",
       "group": "Conteúdo",
-      "dynamic": true,
       "description": "Os posts mais recentes de Gestor de mídias › Blog. Sem post publicado, a seção não aparece no site.",
       "skeleton": [
         "title text:1",
